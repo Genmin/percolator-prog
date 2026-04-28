@@ -13,7 +13,7 @@ pub use solana_sdk::{
     transaction::Transaction,
 };
 pub use spl_token::state::{Account as TokenAccount, AccountState};
-pub use std::path::PathBuf;
+pub use std::path::{Path, PathBuf};
 
 // BPF-target SLAB_LEN values, cfg-gated by the wrapper's deployment-
 // size feature. u128 aligns to 8 on sbf (vs 16 on x86_64), so these
@@ -811,10 +811,16 @@ pub struct TestEnv {
 impl TestEnv {
     pub fn new() -> Self {
         let path = program_path();
+        Self::new_with_program_path(&path)
+    }
 
+    pub fn new_with_program_path(path: impl AsRef<Path>) -> Self {
+        Self::new_with_program_path_and_id(path, Pubkey::new_unique())
+    }
+
+    pub fn new_with_program_path_and_id(path: impl AsRef<Path>, program_id: Pubkey) -> Self {
         let mut svm = LiteSVM::new();
-        let program_id = Pubkey::new_unique();
-        let program_bytes = std::fs::read(&path).expect("Failed to read program");
+        let program_bytes = std::fs::read(path.as_ref()).expect("Failed to read program");
         svm.add_program(program_id, &program_bytes);
 
         let payer = Keypair::new();
