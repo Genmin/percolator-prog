@@ -44,6 +44,8 @@ This addendum removes the ambiguity that remained after the issue was closed:
 Artifact:
 
 ```text
+Public commit: https://github.com/Genmin/percolator-prog/commit/1642c98c97b3e24331c266e194cd77d193131627
+Public branch: https://github.com/Genmin/percolator-prog/tree/codex/bounty2-exact-binary-claim
 percolator-prog-bounty2-claim/tests/test_bounty2_exact_binary_claim.rs
 percolator-prog-bounty2-claim/tests/common/mod.rs
 ```
@@ -86,4 +88,3 @@ Please adjudicate this as a Bounty 2 win against the immutable deployed target. 
 
 - Current source line: public tag 31 may be retired, so the bug can be closed as stale for `origin/main`.
 - Bounty 2 deployed binary: public tag 31 is present, program authority is burned, and the exact dumped BPF replay drains insurance to zero.
-
